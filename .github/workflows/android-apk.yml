@@ -85,7 +85,7 @@ jobs:
               dep for dep in data.get("dependencies", [])
               if dep.get("name", "").lower() != "hxdiscord_rpc"
           ]
-          path.write_text(json.dumps(data, indent=2) + "\\n")
+          path.write_text(json.dumps(data, indent=2) + chr(10))
           PY
           haxelib run hmm install
           haxelib run lime setup android <<EOF
