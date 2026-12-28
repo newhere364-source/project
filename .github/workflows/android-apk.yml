@@ -98,6 +98,10 @@ jobs:
           path.write_text(json.dumps(data, indent=2) + chr(10))
           PY
           haxelib run hmm install
+          # hxcpp was fetched as a Git development checkout; compile its CLI tools non-interactively.
+          HXCPP_DIR="$(haxelib path hxcpp | head -n 1)"
+          test -f "$HXCPP_DIR/tools/hxcpp/compile.hxml"
+          (cd "$HXCPP_DIR/tools/hxcpp" && haxe compile.hxml)
           haxelib run lime setup android <<EOF
           $ANDROID_SDK_ROOT
           $ANDROID_NDK_ROOT
