@@ -2,9 +2,7 @@ name: Package Neon Showdown mod test build
 
 on:
   push:
-    paths:
-      - "mods/NeonShowdown/**"
-      - ".github/workflows/mod-test-package.yml"
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,14 +15,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate required starter files
+      - name: Check required starter files
         run: |
           test -f mods/NeonShowdown/pack.json
           test -f mods/NeonShowdown/characters/boyfriend.json
           test -f mods/NeonShowdown/characters/chatgpt.json
           test -f mods/NeonShowdown/stages/neon-city.lua
 
-      - name: Create mod test ZIP
+      - name: Package mod for testing
         run: |
           mkdir -p dist
           cd mods
