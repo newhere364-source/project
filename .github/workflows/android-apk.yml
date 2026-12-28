@@ -76,6 +76,14 @@ jobs:
           sed -i 's#git@github.com:#https://github.com/#g' hmm.json
           # The upstream Android Discord RPC dependency is unavailable (GitHub returns 404).
           # Discord RPC is not required for the Android game build, so omit only that optional library.
+          # Also disable Discord in Project.xml; otherwise Lime still requires the removed haxelib.
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("Project.xml")
+          lines = path.read_text().splitlines()
+          lines = [line for line in lines if not any(token in line for token in ('name="DISCORD_ALLOWED"', 'name="hxdiscord_rpc"', 'name="DISCORD_DISABLE_IO_THREAD"'))]
+          path.write_text("\n".join(lines) + "\n")
+          PY
           python3 - <<'PY'
           import json
           from pathlib import Path
