@@ -1,0 +1,39 @@
+name: Package Neon Showdown mod test build
+
+on:
+  push:
+    paths:
+      - "mods/NeonShowdown/**"
+      - ".github/workflows/mod-test-package.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-mod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required starter files
+        run: |
+          test -f mods/NeonShowdown/pack.json
+          test -f mods/NeonShowdown/characters/boyfriend.json
+          test -f mods/NeonShowdown/characters/chatgpt.json
+          test -f mods/NeonShowdown/stages/neon-city.lua
+
+      - name: Create mod test ZIP
+        run: |
+          mkdir -p dist
+          cd mods
+          zip -r ../dist/NeonShowdown-mod-test.zip NeonShowdown
+
+      - name: Upload test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeonShowdown-mod-test
+          path: dist/NeonShowdown-mod-test.zip
+          if-no-files-found: error
+          retention-days: 14
