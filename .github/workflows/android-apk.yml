@@ -74,6 +74,19 @@ jobs:
           sed -i 's/5932340d095a7eea8635fe4d1355f1c0efd0b3c2/18c2e4cfb01205b04662013b28c425e8e113bba2/' hmm.json
           # Convert SSH-style dependency URLs to HTTPS for GitHub Actions (no SSH key).
           sed -i 's#git@github.com:#https://github.com/#g' hmm.json
+          # The upstream Android Discord RPC dependency is unavailable (GitHub returns 404).
+          # Discord RPC is not required for the Android game build, so omit only that optional library.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("hmm.json")
+          data = json.loads(path.read_text())
+          data["dependencies"] = [
+              dep for dep in data.get("dependencies", [])
+              if dep.get("name", "").lower() != "hxdiscord_rpc"
+          ]
+          path.write_text(json.dumps(data, indent=2) + "\\n")
+          PY
           haxelib run hmm install
           haxelib run lime setup android <<EOF
           $ANDROID_SDK_ROOT
