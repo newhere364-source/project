@@ -1,0 +1,50 @@
+{
+  "animations": [
+    {
+      "anim": "idle",
+      "name": "idle",
+      "fps": 24,
+      "loop": false,
+      "indices": []
+    },
+    {
+      "anim": "singLEFT",
+      "name": "singLEFT",
+      "fps": 24,
+      "loop": false,
+      "indices": []
+    },
+    {
+      "anim": "singDOWN",
+      "name": "singDOWN",
+      "fps": 24,
+      "loop": false,
+      "indices": []
+    },
+    {
+      "anim": "singUP",
+      "name": "singUP",
+      "fps": 24,
+      "loop": false,
+      "indices": []
+    },
+    {
+      "anim": "singRIGHT",
+      "name": "singRIGHT",
+      "fps": 24,
+      "loop": false,
+      "indices": []
+    }
+  ],
+  "image": "characters/chatgpt",
+  "healthicon": "face",
+  " sings": 0,
+  "scale": 1,
+  "sing_duration": 4,
+  "healthbar_colors": [70, 220, 255],
+  "camera_position": [0, 0],
+  "position": [0, 0],
+  "flip_x": false,
+  "no_antialiasing": false,
+  "isPlayer": false
+}
