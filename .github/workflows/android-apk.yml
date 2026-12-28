@@ -1,0 +1,86 @@
+name: Build Neon Showdown Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mods/**"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neon-showdown-android
+  cancel-in-progress: false
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out Neon Showdown
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
+
+      - name: Set up Haxe
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: "4.3.6"
+
+      - name: Download Psych Engine 0.7.3 mobile source
+        run: |
+          git clone --depth 1 https://github.com/FunkinPortingMobile/Psych-Engine-0.7.3-Mobile.git engine
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          mkdir -p engine/example_mods
+          cp -R mods/NeonShowdown engine/example_mods/NeonShowdown
+
+      - name: Install Haxe dependencies
+        working-directory: engine
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+          ANDROID_NDK_ROOT: ${{ env.ANDROID_HOME }}/ndk/25.2.9519653
+        run: |
+          mkdir -p "$HOME/haxelib"
+          haxelib setup "$HOME/haxelib"
+          haxelib install hmm
+          haxelib run hmm install
+          haxelib run lime setup android <<EOF
+          $ANDROID_SDK_ROOT
+          $ANDROID_NDK_ROOT
+          $JAVA_HOME
+          
+          EOF
+
+      - name: Build release APK
+        working-directory: engine
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+          ANDROID_NDK_ROOT: ${{ env.ANDROID_HOME }}/ndk/25.2.9519653
+        run: |
+          haxelib run lime build android -release
+          mkdir -p ../dist
+          APK="$(find export -type f -name '*.apk' | head -n 1)"
+          test -n "$APK"
+          cp "$APK" ../dist/NeonShowdown.apk
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeonShowdown-Android-APK
+          path: dist/NeonShowdown.apk
+          if-no-files-found: error
+          retention-days: 14
