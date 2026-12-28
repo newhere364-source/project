@@ -1,0 +1,23 @@
+{
+  "animations": [
+    { "anim": "idle", "name": "BF idle dance", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singLEFT", "name": "BF NOTE LEFT0", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singDOWN", "name": "BF NOTE DOWN0", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singUP", "name": "BF NOTE UP0", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singRIGHT", "name": "BF NOTE RIGHT0", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singLEFTmiss", "name": "BF NOTE LEFT MISS", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singDOWNmiss", "name": "BF NOTE DOWN MISS", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singUPmiss", "name": "BF NOTE UP MISS", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "singRIGHTmiss", "name": "BF NOTE RIGHT MISS", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "hey", "name": "BF HEY", "fps": 24, "loop": false, "indices": [], "offsets": [0, 0] },
+    { "anim": "scared", "name": "BF idle shaking", "fps": 24, "loop": true, "indices": [], "offsets": [0, 0] }
+  ],
+  "no_antialiasing": false,
+  "image": "characters/BOYFRIEND",
+  "position": [0, 0],
+  "healthicon": "bf",
+  "flip_x": true,
+  "camera_position": [0, 0],
+  "sing_duration": 4,
+  "healthbar_colors": [49, 176, 209]
+}
