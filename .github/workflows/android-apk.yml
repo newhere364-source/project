@@ -29,11 +29,25 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Prepare preinstalled Android SDK
+      - name: Install and prepare Android SDK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
+          set -euo pipefail
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          if ! find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit | grep -q .; then
+            curl -fL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/android-cmdline-tools.zip
+            mkdir -p /tmp/android-cmdline-tools
+            unzip -q /tmp/android-cmdline-tools.zip -d /tmp/android-cmdline-tools
+            rm -rf "$ANDROID_HOME/cmdline-tools/latest"
+            mv /tmp/android-cmdline-tools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+          fi
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
 
       - name: Set up Haxe
         uses: krdlab/setup-haxe@v1
