@@ -60,6 +60,7 @@ jobs:
           sudo apt-get install -y python3-pil ffmpeg
           python3 mods/NeonShowdown/tools/generate_assets.py
           python3 mods/NeonShowdown/tools/generate_vocals.py
+          python3 mods/NeonShowdown/tools/generate_extra_songs.py
 
       - name: Download Psych Engine 0.7.3 mobile source
         run: |
