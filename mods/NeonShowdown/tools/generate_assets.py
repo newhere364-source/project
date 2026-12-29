@@ -83,6 +83,19 @@ for i, pose in enumerate(poses):
 xml.append('</TextureAtlas>')
 (CHAR_DIR / "chatgpt.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
 
+# Matching health icon for the opponent HUD.
+ICON_DIR = ROOT / "images" / "icons"
+ICON_DIR.mkdir(parents=True, exist_ok=True)
+icon = Image.new("RGBA", (150, 150), (0, 0, 0, 0))
+idraw = ImageDraw.Draw(icon)
+idraw.ellipse((7, 7, 143, 143), fill="#07152d", outline="#00dfff", width=8)
+idraw.polygon([(34,55),(22,25),(53,39),(66,12),(87,39),(112,20),(120,52),(137,63),(118,105),(49,111)],
+              fill="#f2f5ff", outline="#030711", width=5)
+idraw.ellipse((35,48,118,119), fill="#080e20", outline="#030711", width=5)
+idraw.polygon([(49,82),(72,71),(68,93)], fill="#21edff")
+idraw.polygon([(83,71),(106,82),(85,93)], fill="#21edff")
+icon.save(ICON_DIR / "icon-chatgpt.png", optimize=True)
+
 # Original 38-second chiptune instrumental, generated deterministically.
 sr, bpm, duration = 22050, 150, 38.4
 total = int(sr * duration)
