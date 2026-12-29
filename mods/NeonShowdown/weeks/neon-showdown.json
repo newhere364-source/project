@@ -1,6 +1,8 @@
 {
   "songs": [
-    ["Neon Battle", "chatgpt", [70, 220, 255]]
+    ["Neon Battle", "chatgpt", [70, 220, 255]],
+    ["Digital Rush", "chatgpt", [80, 180, 255]],
+    ["Final Response", "chatgpt", [180, 90, 255]]
   ],
   "weekCharacters": ["chatgpt", "bf", "gf"],
   "weekBackground": "stage",
