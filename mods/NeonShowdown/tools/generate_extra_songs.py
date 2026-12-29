@@ -8,6 +8,7 @@ SR = 22050
 SONGS = [
     ("digital-rush", "Digital Rush", 165, [0, 7, 10, 12, 10, 7, 5, 3], [-12, -5, -8, -3], "bright"),
     ("final-response", "Final Response", 175, [0, 2, 7, 9, 12, 9, 7, 2], [-12, -10, -5, -7], "heavy"),
+    ("overclocked", "OVERCLOCKED", 190, [0, 12, 7, 19, 15, 7, 22, 12], [-12, -5, -10, -3, -8, -1], "hardcore"),
 ]
 
 def write_ogg(path, data):
@@ -25,7 +26,8 @@ def write_ogg(path, data):
 
 for slug, title, bpm, melody, bass_pattern, mood in SONGS:
     beat_sec = 60.0 / bpm
-    duration = 96 * beat_sec
+    beats_total = 128 if slug == "overclocked" else 96
+    duration = beats_total * beat_sec
     total = int(SR * duration)
     random.seed(bpm)
     inst = [0.0] * total
@@ -61,7 +63,7 @@ for slug, title, bpm, melody, bass_pattern, mood in SONGS:
         hat = (random.random()*2-1) * .025 if (t % (beat_sec/2)) < .012 else 0
         inst[n] = lead + low + kick + snare + hat
 
-    for beat_index in range(96):
+    for beat_index in range(beats_total):
         is_bf = ((beat_index // 4) % 2 == 0)
         note = melody[beat_index % len(melody)] + (0 if is_bf else 5)
         start = beat_index * beat_sec + .03
@@ -76,7 +78,7 @@ for slug, title, bpm, melody, bass_pattern, mood in SONGS:
     write_ogg(song_dir / "Voices.ogg", voices)
 
     sections = []
-    for sec in range(24):
+    for sec in range(beats_total // 4):
         section_notes = []
         for beat in range(4):
             lane = (beat + sec) % 4
@@ -84,6 +86,9 @@ for slug, title, bpm, melody, bass_pattern, mood in SONGS:
             section_notes.append([round(time_ms, 2), lane, 0])
             if beat in (1, 3):
                 section_notes.append([round(time_ms + beat_sec*500, 2), (lane+2)%4 + 4, 0])
+            if slug == "overclocked":
+                section_notes.append([round(time_ms + beat_sec*250, 2), (lane+1)%4, 0])
+                section_notes.append([round(time_ms + beat_sec*750, 2), (lane+3)%4 + 4, 0])
         sections.append({
             "sectionNotes": section_notes, "sectionBeats": 4,
             "mustHitSection": sec % 2 == 0, "changeBPM": False,
@@ -93,7 +98,7 @@ for slug, title, bpm, melody, bass_pattern, mood in SONGS:
     data_dir.mkdir(parents=True, exist_ok=True)
     chart = {"song": {
         "song": title, "notes": sections, "events": [], "bpm": bpm,
-        "needsVoices": True, "speed": 1.0, "player1": "bf",
+        "needsVoices": True, "speed": 1.35 if slug == "overclocked" else 1.0, "player1": "bf",
         "player2": "chatgpt", "gfVersion": "gf", "stage": "neon-city",
         "validScore": True
     }}
