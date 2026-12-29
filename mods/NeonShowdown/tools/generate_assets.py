@@ -130,7 +130,7 @@ for sec in range(24):
         section_notes.append([round(time_ms, 2), lane, 0])
         if beat in (1, 3):
             accent = (lane + 2) % 4
-            section_notes.append([round(time_ms + beat_sec*500, 2), accent + (4 if player_section else 0), 0])
+            section_notes.append([round(time_ms + beat_sec*500, 2), accent + 4, 0])
     notes.append({
         "sectionNotes": section_notes,
         "sectionBeats": 4,
