@@ -54,6 +54,12 @@ jobs:
         with:
           haxe-version: "4.3.6"
 
+      - name: Generate original mod assets
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil ffmpeg
+          python3 mods/NeonShowdown/tools/generate_assets.py
+
       - name: Download Psych Engine 0.7.3 mobile source
         run: |
           git clone --depth 1 https://github.com/FunkinPortingMobile/Psych-Engine-0.7.3-Mobile.git engine
