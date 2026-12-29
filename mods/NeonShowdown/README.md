@@ -1,42 +1,45 @@
-# FNF: Neon Showdown — Psych Engine 0.7.3 mod
+# FNF: Neon Showdown — Psych Engine 0.7.3 Mobile
 
-This is the first original mod project for FNF: Neon Showdown, targeting the Psych Engine 0.7.3 mobile fork.
+An original FNF mod project for Android, featuring Boyfriend, Girlfriend, and a custom ChatGPT rival.
 
 ## Week 1: Neon Showdown
-- Player: Boyfriend (bf)
-- Opponent: ChatGPT (chatgpt)
-- Companion: Girlfriend (gf)
-- Song: Neon Battle
+
+| Song | BPM | Sound |
+|---|---:|---|
+| Neon Battle | 150 | Chiptune / EDM boss intro |
+| Digital Rush | 165 | Bright arcade synth rush |
+| Final Response | 175 | Heavier, dramatic final battle |
+
+- Player: Boyfriend (`bf`)
+- Opponent: ChatGPT (`chatgpt`)
+- Companion: Girlfriend (`gf`)
 - Stage: Neon City
-- Tempo: 150 BPM
 
 ## Generated assets
 
-Run python3 mods/NeonShowdown/tools/generate_assets.py to generate:
-- images/characters/chatgpt.png and chatgpt.xml — five-pose original ChatGPT atlas.
-- images/icons/icon-chatgpt.png — opponent health icon.
-- songs/neon-battle/Inst.ogg — original generated chiptune instrumental.
-- data/neon-battle/neon-battle.json — 150 BPM chart.
+Run from the repository root:
 
-Both GitHub Actions workflows run this generator before packaging/building, so these generated files are included in their artifacts.
+```bash
+python3 mods/NeonShowdown/tools/generate_assets.py
+python3 mods/NeonShowdown/tools/generate_vocals.py
+python3 mods/NeonShowdown/tools/generate_extra_songs.py
+```
 
-## Music discovery
+The scripts create ChatGPT's five-pose sprite atlas and HUD icon, three original instrumentals, three synthetic vocal tracks, and three 150–175 BPM charts. Both GitHub Actions workflows run the generators before packaging/building.
 
-MusicAtlas playlist inspiration for the sound direction:
-- [Music for Gaming](https://musicatlas.ai/playlists/for-gaming) — glitchy bass, cinematic synths, and futuristic textures.
+## MusicAtlas inspiration
 
-MusicAtlas is used for discovery and inspiration. The mod's instrumental is generated as an original track; playlist recordings are not bundled.
+MusicAtlas discovery helped guide the sound toward glitchy bass, cinematic synths, and futuristic gaming textures:
+- [Music for Gaming](https://musicatlas.ai/playlists/for-gaming)
+- [This Is EDM](https://musicatlas.ai/playlists/this-is-edm)
 
-## Current limitations
+The mod audio is generated originally for this project; no playlist recordings or existing song audio are bundled.
 
-- ChatGPT's generated atlas is a simple original placeholder design and still needs in-game animation/offset validation.
-- Boyfriend and Girlfriend still rely on the compatible engine's original character assets.
-- The generated chart needs in-game playtesting and balancing.
-- Neon City needs final art and visual polish.
+## Playtesting notes
 
-## Build and test
+The generated charts and character poses still need in-game playtesting and balancing. Boyfriend and Girlfriend use the compatible engine's existing assets. A successful CI build confirms packaging/build steps, not that every animation and chart has been playtested on-device.
 
-- [Android APK workflow](https://github.com/newhere364-source/project/actions/workflows/android-apk.yml)
-- [Mod package workflow](https://github.com/newhere364-source/project/actions/workflows/mod-test-package.yml)
+## Build workflows
 
-Do not treat a successful CI build as proof that every character animation, chart note, or stage detail has been fully playtested.
+- [Android APK](https://github.com/newhere364-source/project/actions/workflows/android-apk.yml)
+- [Mod test package](https://github.com/newhere364-source/project/actions/workflows/mod-test-package.yml)
