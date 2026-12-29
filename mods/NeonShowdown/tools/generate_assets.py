@@ -119,18 +119,18 @@ wav_path.unlink()
 
 # Psych Engine 0.7.3 (legacy) chart: 16 sections at 150 BPM.
 notes = []
-for sec in range(16):
+for sec in range(24):
     player_section = (sec % 2 == 0)
     section_notes = []
     base = sec * 4 * beat_sec * 1000
     for beat in range(4):
-        # Main groove plus syncopated eighth-note accents.
+        # Main groove: the active side gets the downbeat; the other side answers on offbeats.
         lane = (beat + (sec % 4)) % 4
         time_ms = base + beat * beat_sec * 1000
-        section_notes.append([round(time_ms, 2), lane if player_section else lane+4, 0])
+        section_notes.append([round(time_ms, 2), lane, 0])
         if beat in (1, 3):
             accent = (lane + 2) % 4
-            section_notes.append([round(time_ms + beat_sec*500, 2), accent if player_section else accent+4, 0])
+            section_notes.append([round(time_ms + beat_sec*500, 2), accent + (4 if player_section else 0), 0])
     notes.append({
         "sectionNotes": section_notes,
         "sectionBeats": 4,
