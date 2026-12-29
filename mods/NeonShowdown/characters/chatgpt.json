@@ -37,7 +37,7 @@
     }
   ],
   "image": "characters/chatgpt",
-  "healthicon": "face",
+  "healthicon": "chatgpt",
   "scale": 1,
   "sing_duration": 4,
   "healthbar_colors": [70, 220, 255],
