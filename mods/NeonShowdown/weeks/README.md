@@ -1,13 +1,18 @@
 # Neon Showdown Week
 
-This folder registers **Week 1: Neon Showdown** in the mod's story-week list.
+**Week 1: Neon Showdown** is registered in `weeks/weekList.txt`.
 
-- Track: Neon Battle
-- Opponent: chatgpt
-- Player: bf
-- Companion: gf
-- Opponent health-bar color: cyan
+| Song | Tempo | Opponent |
+|---|---:|---|
+| Neon Battle | 150 BPM | ChatGPT |
+| Digital Rush | 165 BPM | ChatGPT |
+| Final Response | 175 BPM | ChatGPT |
 
-## Still required for a playable story song
+- Player: Boyfriend
+- Companion: Girlfriend
+- Stage: Neon City
+- Opponent health-bar color: cyan / violet accents
 
-The week definition is registered, but the song needs a valid chart at `data/neon-battle/neon-battle.json` and instrumental/vocal audio in the engine's expected song folder. The ChatGPT character also needs a real sprite atlas and matching animation XML; the character JSON alone does not provide artwork.
+The GitHub Actions workflows generate the original instrumental, synthetic vocal track, and Psych Engine chart for all three songs before packaging or building the Android APK.
+
+In-game playtesting is still required to tune note density, character offsets, and difficulty.
