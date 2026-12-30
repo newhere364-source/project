@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate two additional original Neon Showdown songs, charts, and synthetic vocals."""
+"""Generate original Neon Showdown songs, charts, and synthetic vocals."""
 from pathlib import Path
 import json, math, random, struct, subprocess, wave
 
