@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08051e"/><stop offset=".55" stop-color="#171052"/><stop offset="1" stop-color="#050817"/></linearGradient>
+ <linearGradient id="neon" x2="1" y2="0"><stop stop-color="#00eaff"/><stop offset="1" stop-color="#ff27d7"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<g opacity=".5" fill="#101b55" stroke="#00dfff" stroke-width="3">
+ <path d="M0 300h130V150h90v210h75V95h110v280h-70v345H0z"/>
+ <path d="M930 720V240h95V120h100v250h65V180h90v540z"/>
+</g>
+<g stroke="#ff20d4" stroke-width="5" opacity=".75" fill="none"><path d="M0 560L260 300M1280 560L1010 290M80 80l180 180M1200 80l-180 180"/></g>
+<circle cx="1080" cy="135" r="75" fill="#a5a2ff" opacity=".8"/>
+<circle cx="1080" cy="135" r="92" fill="none" stroke="#8a62ff" stroke-width="5" filter="url(#glow)"/>
+<g fill="#00eaff" opacity=".65"><rect x="170" y="420" width="24" height="140"/><rect x="210" y="370" width="24" height="190"/><rect x="250" y="450" width="24" height="110"/><rect x="980" y="400" width="24" height="160"/><rect x="1020" y="340" width="24" height="220"/><rect x="1060" y="430" width="24" height="130"/></g>
+<text x="640" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#fff" letter-spacing="12">FNF MOD PROJECT</text>
+<text x="640" y="260" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="100" font-weight="900" stroke="#07091c" stroke-width="16" paint-order="stroke" fill="#00eaff" filter="url(#glow)">NEON</text>
+<text x="640" y="355" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="100" font-weight="900" stroke="#07091c" stroke-width="16" paint-order="stroke" fill="#ff28d7" filter="url(#glow)">SHOWDOWN</text>
+<path d="M250 390H1030" stroke="url(#neon)" stroke-width="7" filter="url(#glow)"/>
+<g transform="translate(515 440)" filter="url(#glow)">
+ <path d="M65 0l-45 48 30 8-28 55 55-38 38-55-32 5z" fill="#f5f5ff" stroke="#00eaff" stroke-width="7"/>
+ <path d="M85 90h150l30 80H55z" fill="#101b45" stroke="#00eaff" stroke-width="7"/>
+ <path d="M95 115h125" stroke="#ff27d7" stroke-width="8"/>
+</g>
+<text x="640" y="635" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#fff" letter-spacing="5">WEEK 1 • OVERCLOCKED • 190 BPM</text>
+<text x="640" y="680" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#8edfff" letter-spacing="4">BOYFRIEND VS CHATGPT — ANDROID EDITION</text>
+</svg>
