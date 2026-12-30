@@ -53,3 +53,7 @@ The generated charts and character poses still need in-game playtesting and bala
 
 - [Android APK](https://github.com/newhere364-source/project/actions/workflows/android-apk.yml)
 - [Mod test package](https://github.com/newhere364-source/project/actions/workflows/mod-test-package.yml)
+
+## Platform release roadmap
+
+See [PLATFORM-ROADMAP.md](PLATFORM-ROADMAP.md) for the Android release steps and the separate future PS4/PS5 native-port requirements.
