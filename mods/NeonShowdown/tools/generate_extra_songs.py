@@ -9,6 +9,7 @@ SONGS = [
     ("digital-rush", "Digital Rush", 165, [0, 7, 10, 12, 10, 7, 5, 3], [-12, -5, -8, -3], "bright"),
     ("final-response", "Final Response", 175, [0, 2, 7, 9, 12, 9, 7, 2], [-12, -10, -5, -7], "heavy"),
     ("overclocked", "OVERCLOCKED", 190, [0, 12, 7, 19, 15, 7, 22, 12], [-12, -5, -10, -3, -8, -1], "hardcore"),
+    ("static-riot", "STATIC RIOT", 175, [0, 3, 7, 10, 7, 5, 2, 5], [-12, -5, -8, -3, -10, -1], "punk-funk"),
 ]
 
 def write_ogg(path, data):
@@ -52,10 +53,15 @@ for slug, title, bpm, melody, bass_pattern, mood in SONGS:
         note = melody[eighth % len(melody)]
         f = 220.0 * (2.0 ** (note / 12.0))
         phase = (t * f) % 1.0
-        lead = (1 if phase < .5 else -1) * (0.11 if mood == "bright" else 0.13)
-        bass_note = bass_pattern[(beat // 2) % len(bass_pattern)]
+        if mood == "punk-funk":
+            saw = 2.0 * phase - 1.0
+            lead = 0.075 * saw + 0.065 * (1 if phase < .5 else -1) + 0.025 * math.sin(2*math.pi*f*2*t)
+        else:
+            lead = (1 if phase < .5 else -1) * (0.11 if mood == "bright" else 0.13)
+        bass_step = (beat + (1 if mood == "punk-funk" and eighth % 2 else 0)) if mood == "punk-funk" else beat // 2
+        bass_note = bass_pattern[bass_step % len(bass_pattern)]
         bf = 55 * (2.0 ** (bass_note / 12.0))
-        low = math.sin(2*math.pi*bf*t) * (.22 if mood == "bright" else .26)
+        low = (math.sin(2*math.pi*bf*t) + (0.28*math.sin(2*math.pi*bf*2*t) if mood == "punk-funk" else 0)) * (.25 if mood == "punk-funk" else (.22 if mood == "bright" else .26))
         within = t % beat_sec
         kick = math.exp(-within*19) * math.sin(2*math.pi*(48 + 105*math.exp(-within*23))*t) * (.34 if mood == "bright" else .4)
         snare_offset = t % (2*beat_sec)
@@ -89,6 +95,11 @@ for slug, title, bpm, melody, bass_pattern, mood in SONGS:
             if slug == "overclocked":
                 section_notes.append([round(time_ms + beat_sec*250, 2), (lane+1)%4, 0])
                 section_notes.append([round(time_ms + beat_sec*750, 2), (lane+3)%4 + 4, 0])
+            if slug == "static-riot":
+                section_notes.append([round(time_ms + beat_sec*250, 2), (lane+1)%4 + (4 if sec % 2 else 0), 0])
+                section_notes.append([round(time_ms + beat_sec*750, 2), (lane+3)%4 + (0 if sec % 2 else 4), 0])
+                if beat in (0, 2):
+                    section_notes.append([round(time_ms + beat_sec*500, 2), (lane+2)%4, 0])
         sections.append({
             "sectionNotes": section_notes, "sectionBeats": 4,
             "mustHitSection": sec % 2 == 0, "changeBPM": False,
