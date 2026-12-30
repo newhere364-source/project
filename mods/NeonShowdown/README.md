@@ -2,6 +2,8 @@
 
 An original FNF mod project for Android, featuring Boyfriend, Girlfriend, and a custom ChatGPT rival.
 
+![Neon Showdown cover art](images/neon-showdown-cover.svg)
+
 ## Week 1: Neon Showdown
 
 | Song | BPM | Sound |
@@ -9,6 +11,7 @@ An original FNF mod project for Android, featuring Boyfriend, Girlfriend, and a 
 | Neon Battle | 150 | Chiptune / EDM boss intro |
 | Digital Rush | 165 | Bright arcade synth rush |
 | Final Response | 175 | Heavier, dramatic final battle |
+| OVERCLOCKED | 190 | High-speed hardcore/glitch boss battle |
 
 - Player: Boyfriend (`bf`)
 - Opponent: ChatGPT (`chatgpt`)
@@ -25,7 +28,7 @@ python3 mods/NeonShowdown/tools/generate_vocals.py
 python3 mods/NeonShowdown/tools/generate_extra_songs.py
 ```
 
-The scripts create ChatGPT's five-pose sprite atlas and HUD icon, three original instrumentals, three synthetic vocal tracks, and three 150–175 BPM charts. Both GitHub Actions workflows run the generators before packaging/building.
+The scripts create ChatGPT's five-pose sprite atlas and HUD icon, original instrumentals, synthetic vocal tracks, and charts. Both GitHub Actions workflows run the generators before packaging/building.
 
 ## MusicAtlas inspiration
 
