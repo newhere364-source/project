@@ -12,6 +12,7 @@ An original single-player FNF mod project for Android, featuring Boyfriend, Girl
 | Digital Rush | 165 | Bright arcade synth rush |
 | Final Response | 175 | Heavier, dramatic final battle |
 | OVERCLOCKED | 190 | High-speed hardcore/glitch boss battle |
+| STATIC RIOT | 175 | Original punk-funk boss battle with guitar-like synth, funky bass, and FNF beeps |
 
 - Player: Boyfriend (`bf`)
 - Opponent: ChatGPT (`chatgpt`)
@@ -32,7 +33,7 @@ Run from the repository root:
 ```bash
 python3 mods/NeonShowdown/tools/generate_assets.py
 python3 mods/NeonShowdown/tools/generate_vocals.py
-python3 mods/NeonShowdown/tools/generate_extra_songs.py
+python3 mods/NeonShowdown/tools/generate_extra_songs.py  # includes STATIC RIOT
 ```
 
 The scripts create ChatGPT's five-pose sprite atlas and HUD icon, original instrumentals, synthetic vocal tracks, and charts. Both GitHub Actions workflows run the generators before packaging/building.
