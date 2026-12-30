@@ -1,6 +1,6 @@
 # FNF: Neon Showdown — Psych Engine 0.7.3 Mobile
 
-An original FNF mod project for Android, featuring Boyfriend, Girlfriend, and a custom ChatGPT rival.
+An original single-player FNF mod project for Android, featuring Boyfriend, Girlfriend, and a custom ChatGPT rival.
 
 ![Neon Showdown cover art](images/neon-showdown-cover.svg)
 
@@ -17,6 +17,13 @@ An original FNF mod project for Android, featuring Boyfriend, Girlfriend, and a 
 - Opponent: ChatGPT (`chatgpt`)
 - Companion: Girlfriend (`gf`)
 - Stage: Neon City
+- Mode: single-player rhythm battles
+
+## Controller testing
+
+The first controller target is Android Bluetooth gamepads, using the input support provided by the Psych Engine build. Planned test controllers are the PS5 DualSense and PS4 DualShock 4. Check [the controller test plan](CONTROLLER-TESTING.md) for pairing, suggested bindings, and test steps.
+
+Controller compatibility has not yet been verified on the user's devices. PlayStation 4 and PlayStation 5 are future port targets, not current supported platforms.
 
 ## Generated assets
 
@@ -40,7 +47,7 @@ The mod audio is generated originally for this project; no playlist recordings o
 
 ## Playtesting notes
 
-The generated charts and character poses still need in-game playtesting and balancing. Boyfriend and Girlfriend use the compatible engine's existing assets. A successful CI build confirms packaging/build steps, not that every animation and chart has been playtested on-device.
+The generated charts and character poses still need in-game playtesting and balancing. Boyfriend and Girlfriend use the compatible engine's existing assets. A successful CI build confirms packaging/build steps, not that every animation, chart, or controller has been playtested on-device.
 
 ## Build workflows
 
