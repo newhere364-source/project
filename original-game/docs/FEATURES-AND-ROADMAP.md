@@ -1,6 +1,6 @@
 # NEON SHOWDOWN — Features and Roadmap
 
-## Prototype 0.2
+## Prototype 0.3
 
 Implemented in the browser prototype:
 - Four-lane note highway and generated chart.
@@ -13,9 +13,14 @@ Implemented in the browser prototype:
 - Procedural synth accompaniment and hit feedback using Web Audio.
 - Simple original vector-style hero and rival placeholders and neon stage.
 
+## Prototype 0.3 additions
+- Persistent personal best score using browser local storage.
+- Volume slider and mute control.
+- Reduced-flash visual option.
+
 ## Next milestones
 
-### 0.3 — Gameplay polish
+### 0.4 — Gameplay polish
 - Add sustained notes and more expressive chart patterns.
 - Add configurable input bindings and calibration.
 - Add volume controls, mute, and reduced-flash setting.
