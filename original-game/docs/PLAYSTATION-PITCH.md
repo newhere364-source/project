@@ -58,6 +58,17 @@ This draft intentionally does not invent a studio name as a legal entity, compan
 - [ ] Complete controller, accessibility, performance, and compatibility testing.
 - [ ] Complete platform ratings, localization, QA, and certification requirements.
 
+## Platform and identity separation
+
+The separate FNF: Neon Showdown fan mod in `mods/NeonShowdown/` is an Android fan project and is not the proposed PlayStation product. This pitch is for the original NEON SHOWDOWN rhythm-action game only. The original game must use independently created or properly licensed characters, music, art, code, branding, and other content. Do not include FNF names, characters, logos, or assets in a PlayStation submission unless the necessary rights have been obtained in writing.
+
+## Partner-access status
+
+- **PlayStation Partners account:** registration/sign-in verification is still in progress; developer approval has not been confirmed.
+- **Next account step:** complete Sony's official verification or account-recovery process. Do not invent an authenticator secret or submit inaccurate company details.
+- **Legal and publishing contact:** any required legal entity, contract, and publishing commitments must be handled by an eligible authorized adult representative. The project pitch must not imply that a legal studio or company already exists.
+- **Submission status:** this draft is preparation material only; it has not been submitted or approved.
+
 ## Important
 
 This document is a planning draft only. It does not represent a partnership, approval, funding award, publishing agreement, or certification by Sony Interactive Entertainment.
